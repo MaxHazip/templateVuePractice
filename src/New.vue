@@ -3,7 +3,7 @@
     <h2>Создать задачу</h2>
 
     <select v-model="formData.priority" class="input-field">
-      <option v-for="p in ['low', 'medium', 'high']" :key="p" :value="p">{{ p }}</option>
+      <option v-for="p in msg.availablePriorities" :key="p" :value="p">{{ p }}</option>
     </select>
 
     <input
@@ -25,6 +25,17 @@
 <script setup>
 import { ref } from 'vue'
 
+let props = defineProps( {
+
+  msg: {
+
+    type: Object,
+    required: true
+
+  }
+
+}) 
+
 let formData = { title: '', priority: 'medium', status: 'pending', date: `${Date.now()}` }
 
 const showSuccess = ref(false)
@@ -33,7 +44,7 @@ const errorMessage = ref('')
 const emit = defineEmits(['task-created'])
 
 const submitTask = () => {
-  if (!formData.title.trim() || formData.title.length > 50) {
+  if (!formData.title.trim() || formData.title.length > msg.titleLimit) {
     errorMessage.value = 'Некорректное название задачи'
     return
   }

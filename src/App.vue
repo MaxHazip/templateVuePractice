@@ -5,6 +5,11 @@
       <span class="badge">{{ tasks.length }} активных</span>
     </header>
 
+
+    <section class="moduleAdd" v-if="userRole != 'user'">
+      <New :msg="properties" @task-created="(task => tasks.push(task))"/>
+    </section>
+
     <section class="task-list">
       <div v-for="task in tasks" :key="task.id" class="task-card">
         <h3>{{ task.title }}</h3>
@@ -20,8 +25,18 @@
 
 <script setup>
 import { ref } from 'vue'
+import New from './New.vue'
+
+const userRole = ref("admin")
 
 const id = ref(0)
+
+const properties = ref({
+
+  "availablePriorities": ['low', 'medium', 'high'],
+  "titleLimit": 50
+
+})
 
 const tasks = ref([
   { id: id.value++, title: 'Обновить документацию API', date: 'Mon May 03 2026 13:15:35 GMT+0500 (Yekaterinburg Standard Time)', priority: 'medium', status: 'pending' },
